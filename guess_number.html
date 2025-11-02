@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Guess the Number</title>
+<style>
+  body {
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    padding-top: 50px;
+    color: #fff;
+  }
+  h1 {
+    text-shadow: 2px 2px #000;
+  }
+  input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    font-size: 18px;
+    width: 120px;
+    text-align: center;
+  }
+  button {
+    padding: 10px 20px;
+    background: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    color: #66a6ff;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: 0.3s;
+  }
+  button:hover {
+    background: #66a6ff;
+    color: #fff;
+    transform: scale(1.1);
+  }
+  #message {
+    margin-top: 20px;
+    font-size: 22px;
+    text-shadow: 1px 1px #000;
+  }
+</style>
+</head>
+<body>
+  <h1>🎯 Guess the Number (1 - 20)</h1>
+  <input type="number" id="guess" min="1" max="20">
+  <button onclick="checkGuess()">Guess!</button>
+  <div id="message"></div>
+
+<script>
+let randomNumber = Math.floor(Math.random() * 20) + 1;
+let attempts = 0;
+
+function checkGuess() {
+  const userGuess = Number(document.getElementById('guess').value);
+  attempts++;
+
+  if (userGuess === randomNumber) {
+    document.getElementById('message').innerHTML =
+      `🎉 Correct! You guessed it in ${attempts} tries!`;
+    document.body.style.background = "linear-gradient(135deg, #f9d423, #ff4e50)";
+  } else if (userGuess < randomNumber) {
+    document.getElementById('message').innerHTML = "📉 Too low! Try again!";
+  } else {
+    document.getElementById('message').innerHTML = "📈 Too high! Try again!";
+  }
+}
+</script>
+</body>
+</html>
